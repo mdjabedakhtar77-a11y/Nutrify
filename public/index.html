@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nutrify — Nutrition Tracker</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <!-- Auth Overlay View (when signed out) -->
+  <main id="auth-view" class="auth-screen">
+    <section class="auth-panel" aria-labelledby="auth-heading">
+      <div class="auth-brand-bar">
+        <div class="brand-logo">
+          <span class="mango-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="26" height="26">
+              <path d="M16 5c4.5 0 8.5 3.6 8.5 9.2 0 6.8-4.7 12.8-9.8 12.8-4.5 0-7.7-4-7.7-9.6C7 10.7 11.2 5 16 5z" fill="#ff9800"/>
+              <path d="M16 5c1.2-2.2 3.4-3.3 5.7-3-1.2 2-3.2 3.1-5.7 3z" fill="#22c55e"/>
+            </svg>
+          </span>
+          <span class="brand-wordmark">Nutrify</span>
+        </div>
+        <span class="auth-badge">Diet &amp; Meal Tracker</span>
+      </div>
+
+      <div class="auth-tabs" role="tablist" aria-label="Authentication mode">
+        <button type="button" id="tab-signin" class="auth-tab is-active" role="tab" aria-selected="true" aria-controls="signin-form">Sign In</button>
+        <button type="button" id="tab-signup" class="auth-tab" role="tab" aria-selected="false" aria-controls="signup-form">Create Account</button>
+      </div>
+
+      <h1 id="auth-heading" class="auth-title">Welcome back to Nutrify</h1>
+      <p id="auth-subtitle" class="auth-subtitle">Sign in to browse nutrition profiles and track your daily meals.</p>
+
+      <!-- Sign In Form -->
+      <form id="signin-form" action="/login" method="POST">
+        <div class="field">
+          <label for="signin-email">Email</label>
+          <input
+            type="email"
+            id="signin-email"
+            name="email"
+            placeholder="you@example.com"
+            autocomplete="username"
+            spellcheck="false"
+            enterkeyhint="next"
+            required
+            data-error="signin-email-error"
+          >
+          <div id="signin-email-error" class="error-msg">Enter a valid email address.</div>
+        </div>
+
+        <div class="field">
+          <label for="signin-password">Password</label>
+          <div class="password-wrap">
+            <input
+              type="password"
+              id="signin-password"
+              name="password"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              enterkeyhint="done"
+              required
+              data-error="signin-password-error"
+            >
+            <button type="button" class="password-toggle" aria-pressed="false" aria-label="Show password" aria-controls="signin-password">
+              Show
+            </button>
+          </div>
+          <div id="signin-password-error" class="error-msg">Password is required.</div>
+        </div>
+
+        <div id="signin-feedback" class="form-feedback" role="status" aria-live="polite"></div>
+
+        <button type="submit" id="signin-submit" class="btn-amber-full">Sign In &rarr;</button>
+      </form>
+
+      <!-- Sign Up Form -->
+      <form id="signup-form" action="/register" method="POST" hidden inert>
+        <div class="field">
+          <label for="signup-name">Full Name</label>
+          <input
+            type="text"
+            id="signup-name"
+            name="name"
+            placeholder="Your full name"
+            autocomplete="name"
+            minlength="3"
+            enterkeyhint="next"
+            required
+            data-error="signup-name-error"
+          >
+          <div id="signup-name-error" class="error-msg">Name must be at least 3 characters.</div>
+        </div>
+
+        <div class="field">
+          <label for="signup-email">Email</label>
+          <input
+            type="email"
+            id="signup-email"
+            name="email"
+            placeholder="you@example.com"
+            autocomplete="username"
+            spellcheck="false"
+            enterkeyhint="next"
+            required
+            data-error="signup-email-error"
+          >
+          <div id="signup-email-error" class="error-msg">Enter a valid email address.</div>
+        </div>
+
+        <div class="field">
+          <label for="signup-password">Password</label>
+          <div class="password-wrap">
+            <input
+              type="password"
+              id="signup-password"
+              name="password"
+              placeholder="Minimum 6 characters"
+              autocomplete="new-password"
+              minlength="6"
+              enterkeyhint="next"
+              required
+              data-error="signup-password-error"
+            >
+            <button type="button" class="password-toggle" aria-pressed="false" aria-label="Show password" aria-controls="signup-password">
+              Show
+            </button>
+          </div>
+          <div id="signup-password-error" class="error-msg">Password must be at least 6 characters.</div>
+        </div>
+
+        <div class="metrics-row">
+          <div class="field">
+            <label for="signup-age">Age</label>
+            <input type="number" id="signup-age" name="age" placeholder="25" min="15" max="120" required data-error="signup-age-error">
+            <div id="signup-age-error" class="error-msg">Min 15.</div>
+          </div>
+          <div class="field">
+            <label for="signup-height">Height (cm)</label>
+            <input type="number" id="signup-height" name="height" placeholder="170" min="100" max="260" required data-error="signup-height-error">
+            <div id="signup-height-error" class="error-msg">Min 100.</div>
+          </div>
+          <div class="field">
+            <label for="signup-weight">Weight (kg)</label>
+            <input type="number" id="signup-weight" name="weight" placeholder="68" min="30" max="300" required data-error="signup-weight-error">
+            <div id="signup-weight-error" class="error-msg">Min 30.</div>
+          </div>
+        </div>
+
+        <div id="signup-feedback" class="form-feedback" role="status" aria-live="polite"></div>
+
+        <button type="submit" id="signup-submit" class="btn-amber-full">Create Account &rarr;</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- Main Nutrify POS-Style Nutrition App (after login) -->
+  <div id="app-shell" class="app-shell" hidden inert>
+    <!-- Dark Top Navigation Bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="brand-logo">
+          <span class="mango-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="26" height="26">
+              <path d="M16 5c4.5 0 8.5 3.6 8.5 9.2 0 6.8-4.7 12.8-9.8 12.8-4.5 0-7.7-4-7.7-9.6C7 10.7 11.2 5 16 5z" fill="#ff9800"/>
+              <path d="M16 5c1.2-2.2 3.4-3.3 5.7-3-1.2 2-3.2 3.1-5.7 3z" fill="#22c55e"/>
+            </svg>
+          </span>
+          <span class="brand-wordmark">Nutrify</span>
+        </div>
+        <span class="topbar-divider" aria-hidden="true"></span>
+        <button type="button" id="grid-toggle-btn" class="icon-nav-btn" aria-label="Show all foods">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M3 3h8v8H3V3zm10 0h8v8h-8V3zM3 13h8v8H3v-8zm10 0h8v8h-8v-8z"/></svg>
+        </button>
+      </div>
+
+      <nav class="topbar-nav" aria-label="Primary sections">
+        <button type="button" class="nav-pill is-active" data-nav="tracker">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 4h16v4H4V4zm0 6h16v10H4V10zm3 3v4h4v-4H7z"/></svg>
+          Tracker
+        </button>
+        <button type="button" class="nav-pill" data-nav="logs">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M9 11H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2zm2-7h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V9h14v11z"/></svg>
+          My Logs
+          <span id="nav-log-dot" class="nav-dot" hidden></span>
+        </button>
+        <button type="button" class="nav-pill" data-nav="macros">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M11 2v20c-5.07-.5-9-4.79-9-10s3.93-9.5 9-10zm2 0v9h9c-.47-4.72-4.28-8.53-9-9zm0 11v9c4.72-.47 8.53-4.28 9-9h-9z"/></svg>
+          Meal Summary
+        </button>
+        <button type="button" id="nav-admin-btn" class="nav-pill" data-nav="addfood" hidden>
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+          Add Food
+        </button>
+      </nav>
+
+      <div class="topbar-right">
+        <span id="user-badge" class="user-chip">User</span>
+        <button type="button" id="refresh-btn" class="icon-circle-btn" aria-label="Refresh foods and tracks" title="Refresh data">
+          <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M17.65 6.35A7.958 7.958 0 0 0 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0 1 12 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
+        </button>
+        <button type="button" id="signout-btn" class="btn-signout-dark" title="Sign out">
+          Sign Out
+        </button>
+      </div>
+    </header>
+
+    <!-- Workspace Split: Main Content + Right Track Panel -->
+    <div class="workspace">
+      <main class="workspace-main">
+        <!-- Section: Recent Tracked Meals Strip -->
+        <section class="recent-section" aria-labelledby="recent-heading">
+          <div class="section-head">
+            <div class="section-title-group">
+              <span class="section-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="17" height="17"><path fill="currentColor" d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 11h-5v-2h3V6h2z"/></svg>
+              </span>
+              <h2 id="recent-heading">Recent Tracked Meals</h2>
+              <div class="recent-filters" role="group" aria-label="Filter recent logs">
+                <button type="button" class="pill-btn is-active" data-logfilter="all">All Logs</button>
+                <button type="button" class="pill-btn" data-logfilter="today">Today</button>
+                <button type="button" class="pill-btn" data-logfilter="highcal">High Cal</button>
+              </div>
+            </div>
+            <div class="scroll-arrows">
+              <button type="button" id="recent-prev" class="arrow-btn" aria-label="Scroll recent logs left">&larr;</button>
+              <button type="button" id="recent-next" class="arrow-btn" aria-label="Scroll recent logs right">&rarr;</button>
+            </div>
+          </div>
+
+          <div id="recent-strip" class="recent-strip" aria-live="polite"></div>
+        </section>
+
+        <!-- Section: Tracker Main View (Categories + Food Grid) -->
+        <section id="tracker-section" class="menu-section" aria-labelledby="categories-heading">
+          <div class="controls-header">
+            <div class="controls-left">
+              <span class="section-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="17" height="17"><path fill="currentColor" d="M11 9H9V2H7v7H5V2H3v7c0 2.12 1.66 3.84 3.75 3.97V22h2.5v-9.03C11.34 12.84 13 11.12 13 9V2h-2v7zm5-3v8h2.5v8H21V2c-2.76 0-5 2.24-5 4z"/></svg>
+              </span>
+              <h2 id="categories-heading">Food Categories</h2>
+              <div class="diet-pills" role="group" aria-label="Filter by diet type">
+                <button type="button" class="diet-pill" data-diet="Vegetarian" aria-pressed="false">
+                  <span class="dot-veg" aria-hidden="true"></span> Veg
+                </button>
+                <button type="button" class="diet-pill" data-diet="Non-Vegetarian" aria-pressed="false">
+                  <span class="dot-nonveg" aria-hidden="true"></span> Non Veg
+                </button>
+                <button type="button" class="diet-pill is-active" data-diet="All" aria-pressed="true">All</button>
+              </div>
+            </div>
+
+            <div class="controls-right">
+              <search class="search-wrap">
+                <label for="food-search" class="visually-hidden">Search food items</label>
+                <input
+                  type="search"
+                  id="food-search"
+                  class="search-input"
+                  placeholder="Search..."
+                  autocorrect="off"
+                  spellcheck="false"
+                >
+                <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+              </search>
+
+              <button type="button" id="sort-cal-btn" class="tool-btn" title="Sort by calories" aria-label="Sort foods by calories">
+                <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M3 18h6v-2H3v2zM3 6v2h18V6H3zm0 7h12v-2H3v2z"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Horizontal Category Cards -->
+          <div id="category-cards" class="category-cards" role="group" aria-label="Food categories"></div>
+
+          <div id="status-bar" class="status-bar" role="status" aria-live="polite"></div>
+
+          <!-- Food Grid -->
+          <div id="foods-grid" class="foods-grid"></div>
+        </section>
+
+        <!-- Section: My Logs History View -->
+        <section id="logs-section" class="subview-section" hidden inert aria-labelledby="logs-heading">
+          <div class="subview-head">
+            <div>
+              <h2 id="logs-heading">My Nutrition History</h2>
+              <p class="subview-copy">Filter your saved track records by date from MongoDB.</p>
+            </div>
+            <div class="date-lookup">
+              <label for="track-date-input" class="visually-hidden">Filter by date</label>
+              <input type="date" id="track-date-input" class="date-input">
+              <button type="button" id="filter-date-btn" class="btn-amber-sm">Filter Date</button>
+              <button type="button" id="clear-date-btn" class="btn-outline-sm">Show All</button>
+            </div>
+          </div>
+          <div id="logs-list" class="logs-table-wrap"></div>
+        </section>
+
+        <!-- Section: All Meals Summary & Calculator View -->
+        <section id="macros-section" class="subview-section" hidden inert aria-labelledby="macros-heading">
+          <div class="subview-head">
+            <div>
+              <h2 id="macros-heading">Daily Meal Summary &amp; Calorie Calculator</h2>
+              <p class="subview-copy">See everything consumed across Breakfast, Lunch, Snack, and Dinner for your profile.</p>
+            </div>
+            <div class="date-lookup">
+              <label for="summary-date-input" class="visually-hidden">Summary date</label>
+              <input type="date" id="summary-date-input" class="date-input">
+              <button type="button" id="calc-summary-btn" class="btn-amber-sm">Calculate All Meals</button>
+            </div>
+          </div>
+
+          <div id="person-summary-banner" class="person-banner"></div>
+          <div id="meal-breakdown-grid" class="meal-breakdown-grid"></div>
+          <h3 class="combined-title">Combined Full-Day Nutrition</h3>
+          <div id="macros-cards" class="macros-summary-grid"></div>
+        </section>
+      </main>
+
+      <!-- Right Sidebar: Today's Meal Builder (like Order #56998 panel) -->
+      <aside class="plate-sidebar" aria-label="Meal Track Builder">
+        <div class="plate-header">
+          <div class="plate-header-title">
+            <span class="plate-icon" aria-hidden="true">&#9776;</span>
+            <strong id="plate-id">Track #Today</strong>
+          </div>
+          <span id="plate-clock" class="plate-clock"></span>
+        </div>
+
+        <div class="plate-body">
+          <div class="meal-tabs" role="group" aria-label="Meal type">
+            <button type="button" class="meal-tab is-active" data-meal="Breakfast">Breakfast</button>
+            <button type="button" class="meal-tab" data-meal="Lunch">Lunch</button>
+            <button type="button" class="meal-tab" data-meal="Snack">Snack</button>
+            <button type="button" class="meal-tab" data-meal="Dinner">Dinner</button>
+          </div>
+
+          <div class="plate-meta-row">
+            <div class="meta-select-box">
+              <span class="meta-label">Daily Goal</span>
+              <select id="calorie-goal-select" aria-label="Daily calorie goal">
+                <option value="1600">1,600 kcal</option>
+                <option value="2000" selected>2,000 kcal</option>
+                <option value="2400">2,400 kcal</option>
+                <option value="2800">2,800 kcal</option>
+              </select>
+            </div>
+            <div class="meta-select-box">
+              <span class="meta-label">Track Date</span>
+              <input type="date" id="plate-date-input" aria-label="Date to log food">
+            </div>
+          </div>
+
+          <div class="plate-list-head">
+            <h3>Selected Foods</h3>
+            <span id="plate-count">Total Items : 0</span>
+          </div>
+
+          <div id="plate-items" class="plate-items"></div>
+
+          <div class="summary-panel">
+            <h3>Nutrition Summary</h3>
+            <div class="summary-line">
+              <span>Protein</span>
+              <strong id="sum-protein">0 g</strong>
+            </div>
+            <div class="summary-line">
+              <span>Carbohydrates</span>
+              <strong id="sum-carbs">0 g</strong>
+            </div>
+            <div class="summary-line">
+              <span>Fats &amp; Fiber</span>
+              <strong id="sum-fats-fiber">0g / 0g</strong>
+            </div>
+            <div class="summary-total-bar">
+              <span>Total Calories</span>
+              <strong id="sum-calories">0 kcal</strong>
+            </div>
+          </div>
+
+          <div id="plate-feedback" class="plate-feedback" role="status" aria-live="polite"></div>
+
+          <button type="button" id="save-track-btn" class="btn-save-track">
+            Log to My Track &rarr;
+          </button>
+
+          <button type="button" id="open-summary-btn" class="btn-calc-meals">
+            Calculate All Meals (Breakfast–Dinner)
+          </button>
+
+          <div class="sidebar-quick-actions">
+            <button type="button" id="quick-history-btn" class="quick-btn">History</button>
+            <button type="button" id="quick-macros-btn" class="quick-btn">All Meals</button>
+            <button type="button" id="quick-clear-btn" class="quick-btn">Clear</button>
+            <button type="button" id="quick-refresh-btn" class="quick-btn">Refresh</button>
+            <button type="button" id="quick-today-btn" class="quick-btn">Today</button>
+            <button type="button" id="quick-signout-btn" class="quick-btn">Sign Out</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Nutrition Details Modal -->
+  <dialog id="food-dialog" class="food-dialog" aria-labelledby="food-dialog-title">
+    <div class="food-dialog-media">
+      <img id="food-dialog-img" src="" alt="" width="600" height="320">
+      <button type="button" id="close-food-dialog" class="dialog-close-btn" aria-label="Close details">&times;</button>
+    </div>
+    <div class="food-dialog-body">
+      <div class="food-dialog-top">
+        <div>
+          <span id="food-dialog-cat" class="dialog-cat"></span>
+          <h2 id="food-dialog-title"></h2>
+        </div>
+        <span id="food-dialog-diet" class="diet-pill-sm"></span>
+      </div>
+      <p id="food-dialog-serving" class="dialog-serving"></p>
+      <dl id="food-dialog-nutrients" class="dialog-nutrients"></dl>
+      <div class="dialog-footer">
+        <button type="button" id="dialog-add-plate-btn" class="btn-amber-sm">+ Add to Track Plate</button>
+        <button type="button" id="dialog-close-btn" class="btn-outline-sm">Close</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Admin Add Food Modal -->
+  <dialog id="addfood-dialog" class="addfood-dialog" aria-labelledby="addfood-title">
+    <form id="addfood-form">
+      <div class="addfood-head">
+        <h2 id="addfood-title">Add New Food (Admin)</h2>
+        <button type="button" id="close-addfood-btn" class="btn-outline-sm">Close</button>
+      </div>
+      <div class="addfood-grid">
+        <input type="text" name="name" placeholder="Food name" required>
+        <input type="text" name="category" placeholder="Category (e.g. Fruits)" required>
+        <input type="url" name="image" placeholder="Image URL (https://...)" required>
+        <select name="foodType" required>
+          <option value="Vegetarian">Vegetarian</option>
+          <option value="Non-Vegetarian">Non-Vegetarian</option>
+        </select>
+        <input type="number" name="servingSize" placeholder="Serving Size" value="100" min="1" required>
+        <input type="text" name="servingUnit" placeholder="Unit (g/ml)" value="g" required>
+        <input type="number" step="0.1" name="calories" placeholder="Calories" min="0" required>
+        <input type="number" step="0.1" name="protein" placeholder="Protein (g)" min="0" required>
+        <input type="number" step="0.1" name="carbs" placeholder="Carbs (g)" min="0" required>
+        <input type="number" step="0.1" name="fats" placeholder="Fats (g)" min="0" required>
+        <input type="number" step="0.1" name="fiber" placeholder="Fiber (g)" value="0" min="0" required>
+        <input type="number" step="0.1" name="sugar" placeholder="Sugar (g)" value="0" min="0" required>
+        <input type="number" step="0.1" name="saturatedFat" placeholder="Sat Fat (g)" value="0" min="0" required>
+        <input type="number" step="0.1" name="cholesterol" placeholder="Cholesterol (mg)" value="0" min="0" required>
+        <input type="number" step="0.1" name="sodium" placeholder="Sodium (mg)" value="0" min="0" required>
+        <input type="number" step="0.1" name="potassium" placeholder="Potassium (mg)" value="0" min="0" required>
+        <input type="number" step="0.1" name="vitaminC" placeholder="Vitamin C (mg)" value="0" min="0" required>
+        <input type="number" step="0.1" name="calcium" placeholder="Calcium (mg)" value="0" min="0" required>
+        <input type="number" step="0.1" name="iron" placeholder="Iron (mg)" value="0" min="0" required>
+      </div>
+      <div id="addfood-feedback" class="form-feedback" role="status" aria-live="polite"></div>
+      <button type="submit" class="btn-amber-full">Save Food Item</button>
+    </form>
+  </dialog>
+</body>
+</html>
