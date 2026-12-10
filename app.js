@@ -8,6 +8,7 @@ const foodRoutes = require('./routes/foodRoutes');
 
 // Creating Server
 const app = express();
+app.set('trust proxy', 1);
 
 // Applying middleware and security to all routes
 app.use(express.json());
@@ -33,6 +34,10 @@ app.use(
     })
 );
 app.use(express.static(path.join(__dirname, 'public')));
+
+app.get('/health', (req, res) => {
+    res.status(200).send({ status: 'ok' });
+});
 
 // Routes (/api/* and root aliases for frontend)
 app.use("/api/users", userRoutes);
